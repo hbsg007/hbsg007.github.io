@@ -1,0 +1,62 @@
+.picture-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    max-width: none;
+}
+
+.picture-single img {
+    width: 600px;
+    height: auto;
+}
+
+.picture-comparison {
+    display: grid;
+    gap: 18px;
+}
+
+.picture-comparison--distorted {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.picture-comparison--pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.picture-comparison figure {
+    margin: 0;
+    min-width: 0;
+}
+
+.picture-comparison img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+}
+
+/* The 600 by 400 source is stretched into these target ratios by CSS. */
+.picture-comparison .picture-narrow img {
+    width: 67%;
+    aspect-ratio: 402 / 400;
+}
+
+.picture-comparison .picture-narrower img {
+    width: 44.8333%;
+    aspect-ratio: 269 / 400;
+}
+
+.picture-comparison .picture-short img {
+    aspect-ratio: 600 / 268;
+}
+
+.picture-comparison .picture-shorter img {
+    aspect-ratio: 600 / 180;
+}
+
+@media (max-width: 650px) {
+    .picture-comparison--distorted {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

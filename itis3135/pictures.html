@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Himmat Grewal's Honest Gorilla | ITIS3135 | Everything Pictures</title>
+    <link rel="icon" type="image/svg+xml" href="images/hg-logo.svg">
+    <link rel="stylesheet" href="styles/default.css">
+    <link rel="stylesheet" href="styles/pictures.css">
+    <script src="scripts/validation.js" defer></script>
+    <script src="https://lint.page/kit/4d0fe3.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <!-- The skip-link class and main-content id give keyboard users a shortcut to the main content. -->
+    <!-- Picture comparison divs and classes keep related figures together and control their sizing. -->
+    <!-- The inline styles show how browsers can shrink the originals while preserving their proportions. -->
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div data-include="components/header.html"></div>
+    <main id="main-content">
+        <h2>Everything Pictures</h2>
+        <p>This page uses a volleyball photo and my own coin photo to show what happens when you change a picture's format, pixel dimensions, or display size. JPEG works well for photos, GIF limits the range of colors, and PNG can store a sharp two-color image without lossy compression. Grayscale keeps shades between black and white, while the two-color versions use black or white for every pixel. Halving the width and height leaves one quarter of the pixels, and the file size also depends on compression.</p>
+
+        <section>
+            <h3>A Beach Volleyball Court from Pexels</h3>
+            <p>I picked <a href="https://www.pexels.com/photo/photo-of-a-blue-and-orange-volleyball-on-the-sand-4269595/">this beach volleyball photo from Pexels</a> because I play volleyball and the net, sand, and palm leaves give me details to compare. Michiel Ton is a professional event photographer who also shares photos from his travels. The original is a 5760 × 3840 JPEG (2.33 MB).</p>
+
+            <article>
+                <h4>Original Image and Format Conversions</h4>
+                <p class="picture-links"><a href="images/blue-and-orange-volleyball-on-the-sand-4269595@michiel-ton_pexels.jpg" target="_blank" rel="noopener">Original JPEG</a> <a href="images/blue-and-orange-volleyball-on-the-sand-4269595@michiel-ton_pexels-5760x3840.gif" target="_blank" rel="noopener">Full-size GIF</a> <a href="images/blue-and-orange-volleyball-on-the-sand-4269595@michiel-ton_pexels-grayscale-5760x3840.jpg" target="_blank" rel="noopener">Grayscale JPEG</a> <a href="images/blue-and-orange-volleyball-on-the-sand-4269595@michiel-ton_pexels-black-and-white-5760x3840.png" target="_blank" rel="noopener">Black-and-white PNG</a></p>
+                <p>Each link opens in a new tab. The original and all three conversions have the same pixel dimensions.</p>
+            </article>
+
+            <article>
+                <h4>Downsizing Images with CSS</h4>
+                <figure class="picture-single">
+                    <img src="images/blue-and-orange-volleyball-on-the-sand-4269595@michiel-ton_pexels.jpg" alt="Blue and orange volleyball on sand in front of a beach volleyball net" width="5760" height="3840" style="width: 600px; max-width: 100%; height: auto;">
+                    <figcaption>CSS sets the display width to a maximum of 600 pixels and scales the height proportionally. The browser still downloads the 2.33 MB original.</figcaption>
+                </figure>
+            </article>
+
+            <article>
+                <h4>Proper Reduction with an Editor</h4>
+                <figure class="picture-single">
+                    <img src="images/blue-and-orange-volleyball-on-the-sand-4269595@michiel-ton_pexels-600x400.jpg" alt="Blue and orange volleyball on sand in front of a beach volleyball net" width="600" height="400">
+                    <figcaption>The resized JPEG has a resolution of 600 × 400 and weighs 48 KB. It looks about the same size on screen using a smaller file.</figcaption>
+                </figure>
+            </article>
+
+            <article>
+                <h4>Improper Image Proportions with CSS</h4>
+                <p>These previews start from the 600 × 400 JPEG. CSS changes the width or the height, keeping the other dimension at its original proportion for the comparison. The links open the saved distortions at their exact pixel sizes.</p>
+                <div class="picture-comparison picture-comparison--distorted">
+                    <figure class="picture-narrow">
+                        <img src="images/blue-and-orange-volleyball-on-the-sand-4269595@michiel-ton_pexels-600x400.jpg" alt="The volleyball squeezed horizontally" width="600" height="400">
+                        <figcaption>Width reduced by 33%. <a href="images/blue-and-orange-volleyball-on-the-sand-4269595@michiel-ton_pexels-narrow-402x400.jpg" target="_blank" rel="noopener">Saved 402 × 400 JPEG</a>.</figcaption>
+                    </figure>
+                    <figure class="picture-narrower">
+                        <img src="images/blue-and-orange-volleyball-on-the-sand-4269595@michiel-ton_pexels-600x400.jpg" alt="The volleyball squeezed horizontally" width="600" height="400">
+                        <figcaption>Width reduced by a further 33%. <a href="images/blue-and-orange-volleyball-on-the-sand-4269595@michiel-ton_pexels-narrower-269x400.jpg" target="_blank" rel="noopener">Saved 269 × 400 JPEG</a>.</figcaption>
+                    </figure>
+                    <figure class="picture-short">
+                        <img src="images/blue-and-orange-volleyball-on-the-sand-4269595@michiel-ton_pexels-600x400.jpg" alt="The volleyball squeezed vertically" width="600" height="400">
+                        <figcaption>Height reduced by 33%. <a href="images/blue-and-orange-volleyball-on-the-sand-4269595@michiel-ton_pexels-short-600x268.jpg" target="_blank" rel="noopener">Saved 600 × 268 JPEG</a>.</figcaption>
+                    </figure>
+                    <figure class="picture-shorter">
+                        <img src="images/blue-and-orange-volleyball-on-the-sand-4269595@michiel-ton_pexels-600x400.jpg" alt="The volleyball squeezed vertically" width="600" height="400">
+                        <figcaption>Height reduced by a further 33%. <a href="images/blue-and-orange-volleyball-on-the-sand-4269595@michiel-ton_pexels-shorter-600x180.jpg" target="_blank" rel="noopener">Saved 600 × 180 JPEG</a>.</figcaption>
+                    </figure>
+                </div>
+            </article>
+
+            <article>
+                <h4>Improper Enlarging with CSS</h4>
+                <p>Both images take up the same amount of space on screen. Look at the net and the texture of the sand to compare detail.</p>
+                <div class="picture-comparison picture-comparison--pair">
+                    <figure>
+                        <img src="images/blue-and-orange-volleyball-on-the-sand-4269595@michiel-ton_pexels-600x400.jpg" alt="Blue and orange volleyball on sand in front of a beach volleyball net" width="600" height="400">
+                        <figcaption>The 600 × 400 JPEG (48 KB) keeps more detail.</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="images/blue-and-orange-volleyball-on-the-sand-4269595@michiel-ton_pexels-150x100.jpg" alt="Blue and orange volleyball on sand in front of a beach volleyball net, with less detail after enlargement" width="150" height="100">
+                        <figcaption>The 150 × 100 JPEG (5 KB) has one quarter of the width and height. Enlarging it makes the detail look softer.</figcaption>
+                    </figure>
+                </div>
+            </article>
+        </section>
+
+        <hr>
+
+        <section>
+            <h3>A Round Coin Beside My Face</h3>
+            <p>I used my own photo of a coin held between my thumb and finger beside my face. I picked a coin because its round edge makes it easy to see when the image gets squeezed, and my hand and face give me another point of comparison. The original is a 1232 × 822 JPEG (0.17 MB).</p>
+
+            <article>
+                <h4>Original Image and Format Conversions</h4>
+                <p class="picture-links"><a href="images/round-coin-held-beside-face@himmat-grewal_personal.jpg" target="_blank" rel="noopener">Original JPEG</a> <a href="images/round-coin-held-beside-face@himmat-grewal_personal-1232x822.gif" target="_blank" rel="noopener">Full-size GIF</a> <a href="images/round-coin-held-beside-face@himmat-grewal_personal-grayscale-1232x822.jpg" target="_blank" rel="noopener">Grayscale JPEG</a> <a href="images/round-coin-held-beside-face@himmat-grewal_personal-black-and-white-1232x822.png" target="_blank" rel="noopener">Black-and-white PNG</a></p>
+                <p>Each link opens in a new tab. The original and all three conversions have the same pixel dimensions.</p>
+            </article>
+
+            <article>
+                <h4>Downsizing Images with CSS</h4>
+                <figure class="picture-single">
+                    <img src="images/round-coin-held-beside-face@himmat-grewal_personal.jpg" alt="A round coin held between my thumb and finger beside my face" width="1232" height="822" style="width: 600px; max-width: 100%; height: auto;">
+                    <figcaption>CSS sets the display width to a maximum of 600 pixels and scales the height proportionally. The browser still downloads the 0.17 MB original.</figcaption>
+                </figure>
+            </article>
+
+            <article>
+                <h4>Proper Reduction with an Editor</h4>
+                <figure class="picture-single">
+                    <img src="images/round-coin-held-beside-face@himmat-grewal_personal-600x400.jpg" alt="A round coin held between my thumb and finger beside my face" width="600" height="400">
+                    <figcaption>The resized JPEG has a resolution of 600 × 400 and weighs 41 KB. It looks about the same size on screen using a smaller file.</figcaption>
+                </figure>
+            </article>
+
+            <article>
+                <h4>Improper Image Proportions with CSS</h4>
+                <p>These previews start from the 600 × 400 JPEG. CSS changes the width or the height, keeping the other dimension at its original proportion for the comparison. The links open the saved distortions at their exact pixel sizes.</p>
+                <div class="picture-comparison picture-comparison--distorted">
+                    <figure class="picture-narrow">
+                        <img src="images/round-coin-held-beside-face@himmat-grewal_personal-600x400.jpg" alt="The coin squeezed horizontally" width="600" height="400">
+                        <figcaption>Width reduced by 33%. <a href="images/round-coin-held-beside-face@himmat-grewal_personal-narrow-402x400.jpg" target="_blank" rel="noopener">Saved 402 × 400 JPEG</a>.</figcaption>
+                    </figure>
+                    <figure class="picture-narrower">
+                        <img src="images/round-coin-held-beside-face@himmat-grewal_personal-600x400.jpg" alt="The coin squeezed horizontally" width="600" height="400">
+                        <figcaption>Width reduced by a further 33%. <a href="images/round-coin-held-beside-face@himmat-grewal_personal-narrower-269x400.jpg" target="_blank" rel="noopener">Saved 269 × 400 JPEG</a>.</figcaption>
+                    </figure>
+                    <figure class="picture-short">
+                        <img src="images/round-coin-held-beside-face@himmat-grewal_personal-600x400.jpg" alt="The coin squeezed vertically" width="600" height="400">
+                        <figcaption>Height reduced by 33%. <a href="images/round-coin-held-beside-face@himmat-grewal_personal-short-600x268.jpg" target="_blank" rel="noopener">Saved 600 × 268 JPEG</a>.</figcaption>
+                    </figure>
+                    <figure class="picture-shorter">
+                        <img src="images/round-coin-held-beside-face@himmat-grewal_personal-600x400.jpg" alt="The coin squeezed vertically" width="600" height="400">
+                        <figcaption>Height reduced by a further 33%. <a href="images/round-coin-held-beside-face@himmat-grewal_personal-shorter-600x180.jpg" target="_blank" rel="noopener">Saved 600 × 180 JPEG</a>.</figcaption>
+                    </figure>
+                </div>
+            </article>
+
+            <article>
+                <h4>Improper Enlarging with CSS</h4>
+                <p>Both images take up the same amount of space on screen. Look at the marks on the coin and the fingers holding it to compare detail.</p>
+                <div class="picture-comparison picture-comparison--pair">
+                    <figure>
+                        <img src="images/round-coin-held-beside-face@himmat-grewal_personal-600x400.jpg" alt="A round coin held between my thumb and finger beside my face" width="600" height="400">
+                        <figcaption>The 600 × 400 JPEG (41 KB) keeps more detail.</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="images/round-coin-held-beside-face@himmat-grewal_personal-150x100.jpg" alt="A round coin held between my thumb and finger beside my face, with less detail after enlargement" width="150" height="100">
+                        <figcaption>The 150 × 100 JPEG (4 KB) has one quarter of the width and height. Enlarging it makes the detail look softer.</figcaption>
+                    </figure>
+                </div>
+            </article>
+        </section>
+
+        <p><strong>What I learned.</strong> The hardest part of keeping the comparisons straight was tracking which file had actually changed size. I could make a large photo look small with CSS, but the download stayed the same size. Cutting both pixel dimensions to 25% left about one-sixteenth as many pixels, and the file sizes changed by different amounts because JPEG compresses each image differently.</p>
+        <p><strong>AI assistance.</strong> I used ChatGPT to help organize the HTML and CSS, calculate the sizes, and run the conversions and resizing in ImageMagick. I supplied the personal coin photo.</p>
+    </main>
+    <div data-include="components/footer.html"></div>
+    <script src="scripts/include.min.js"></script>
+    <script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" defer></script>
+</body>
+</html>
