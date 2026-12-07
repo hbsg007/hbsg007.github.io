@@ -13,18 +13,17 @@
 .picture-comparison {
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
-    row-gap: 18px;
+    gap: 18px 12px;
 }
 
 .picture-comparison figure {
-    flex: 0 0 23.5%;
+    flex: 1 0 140px;
     margin: 0;
     min-width: 0;
 }
 
 .picture-comparison--pair figure {
-    flex-basis: 49%;
+    flex: 1 0 43%;
 }
 
 .picture-comparison img {
@@ -54,8 +53,3 @@
     aspect-ratio: 600 / 180;
 }
 
-@media (max-width: 650px) {
-    .picture-comparison--distorted figure {
-        flex-basis: 48%;
-    }
-}
