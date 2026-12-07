@@ -22,10 +22,6 @@
     min-width: 0;
 }
 
-.picture-comparison--pair {
-    flex-wrap: nowrap;
-}
-
 .picture-comparison img {
     display: block;
     width: 100%;
