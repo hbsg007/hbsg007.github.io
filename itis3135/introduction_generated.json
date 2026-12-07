@@ -1,0 +1,92 @@
+{
+  "firstName": "Himmat",
+  "middleName": "",
+  "nickname": "",
+  "lastName": "Grewal",
+  "acknowledgment": "I understand this page is public and I will only include information I am comfortable sharing.",
+  "acknowledgmentDate": "2026-09-03",
+  "prettyNameDivider": "~",
+  "adjectives": "Honest",
+  "animal": "Gorilla",
+  "img": "images/himmat-grewal.jpeg",
+  "pictureAlt": "Himmat Grewal sitting indoors with a small dog",
+  "caption": "Sitting with a dog.",
+  "personalInfo": {
+    "statement": "I’m a Computer Science student at UNC Charlotte with a concentration in Cybersecurity. I’m interested in technology and cybersecurity, and I want to build my skills and get real experience in the field. I’m looking forward to learning more this semester and getting to know everyone in the class.",
+    "personalBackground": "I’m from North Carolina and I enjoy spending time with my friends and family. I also like staying active and learning about technology.",
+    "professionalBackground": "I’m interested in cybersecurity and looking for opportunities to gain experience in the field.",
+    "academicBackground": "I’m a Computer Science student at UNC Charlotte with a concentration in Cybersecurity. I’m a junior and plan to graduate in May 2027.",
+    "backgroundInSubject": "I want to improve my web development skills and learn how to build better interactive websites.",
+    "primaryWorkComputer": "MacBook running macOS.",
+    "primaryWorkLocation": "I usually do my work at home.",
+    "alternateComputerLocation": "I would use a computer at the UNC Charlotte library if I couldn’t use my own computer."
+  },
+  "courses": [
+    {
+      "department": "ITSC",
+      "courseNumber": "3688",
+      "courseTitle": "Computing and AI: Ethics, Society",
+      "reasonForTaking": "I’m taking this course to learn more about the ethical and social effects of computing and artificial intelligence."
+    },
+    {
+      "department": "ITIS",
+      "courseNumber": "3135",
+      "courseTitle": "Front-End Web Application Development",
+      "reasonForTaking": "I’m taking this course to improve my web development skills and learn how to build better interactive websites."
+    },
+    {
+      "department": "ITSC",
+      "courseNumber": "3146",
+      "courseTitle": "Intro Operating Systems & Networking",
+      "reasonForTaking": "I’m taking this course to strengthen my understanding of operating systems and computer networks, which are important for cybersecurity."
+    },
+    {
+      "department": "ITIS",
+      "courseNumber": "3200",
+      "courseTitle": "Intro to Information Security & Privacy",
+      "reasonForTaking": "I’m taking this course because cybersecurity is my concentration and I want to build a stronger foundation in information security and privacy."
+    },
+    {
+      "department": "ITSC",
+      "courseNumber": "2175",
+      "courseTitle": "Logic and Algorithms",
+      "reasonForTaking": "I’m taking this course to improve my problem-solving skills and better understand the logic behind algorithms."
+    },
+    {
+      "department": "ITSC",
+      "courseNumber": "3155",
+      "courseTitle": "Software Engineering",
+      "reasonForTaking": "I’m taking this course to learn how software is designed, developed, tested, and maintained in a professional environment."
+    }
+  ],
+  "quote": "“Your time is limited, so don’t waste it living someone else’s life.”",
+  "quoteAuthor": "Steve Jobs, Stanford commencement address, 2005",
+  "funnyItem": "",
+  "somethingToShare": "I’m interested in cybersecurity and always looking for opportunities to keep learning.",
+  "footerLinks": [
+    {
+      "label": "CLT Web",
+      "url": "https://webpages.charlotte.edu/hgrewal1/"
+    },
+    {
+      "label": "GitHub.io",
+      "url": "https://hbsg007.github.io/"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/hbsg007"
+    },
+    {
+      "label": "freeCodeCamp",
+      "url": "https://www.freecodecamp.org/himmat_grewal"
+    },
+    {
+      "label": "Codecademy",
+      "url": "https://www.codecademy.com/profiles/HimmatGrewal"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/himmat-grewal-4552a9283"
+    }
+  ]
+}
