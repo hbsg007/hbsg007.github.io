@@ -175,7 +175,7 @@
         for (const field of form.querySelectorAll("[required]")) {
             const value = field.value.trim();
             const error = !value ? "Fill in this field." :
-                (field.type === "url" && !/^https?:\/\//i.test(value) ? "Enter an HTTP or HTTPS URL." : "");
+                (field.type === "url" && !/^https?:[/][/]/i.test(value) ? "Enter an HTTP or HTTPS URL." : "");
             field.setCustomValidity(error);
         }
         if (!form.reportValidity()) return;
@@ -201,7 +201,7 @@
                 try {
                     candidate.src = url;
                     await candidate.decode();
-                } catch {
+                } catch (imageError) {
                     form.elements.namedItem("img").setCustomValidity("Choose an image your browser can display.");
                     form.elements.namedItem("img").reportValidity();
                     return;
