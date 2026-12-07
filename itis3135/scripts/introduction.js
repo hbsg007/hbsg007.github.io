@@ -6,6 +6,10 @@
     const courseTemplate = document.querySelector("#course-template");
     const message = document.querySelector("#form-message");
     const addButton = document.querySelector("#add-course");
+    const exportOutput = document.querySelector("#export-output");
+    const exportCode = document.querySelector("#export-code");
+    const exportLabel = document.querySelector("#export-label");
+    let exportRequest = 0;
     const initialCourses = Array.from(courseList.children, (row) => row.cloneNode(true));
     const backgroundFields = [
         "personalBackground", "professionalBackground", "academicBackground", "backgroundInSubject",
@@ -77,15 +81,21 @@
         }));
     }
 
+    function applyProfileLinks(root, links) {
+        const nav = root.querySelector('footer nav[aria-label="My websites and profiles"]');
+        if (!nav) return false;
+        for (const anchor of nav.querySelectorAll("a")) {
+            const profile = links.find((link) => link.label === anchor.textContent.trim());
+            if (!profile) continue;
+            if (/^https?:[/][/]/i.test(profile.url)) anchor.href = profile.url;
+            else anchor.removeAttribute("href");
+        }
+        return true;
+    }
+
     function updateFooter(links) {
         const apply = () => {
-            const nav = document.querySelector('footer nav[aria-label="My websites and profiles"]');
-            if (!nav) return false;
-            for (const anchor of nav.querySelectorAll("a")) {
-                const profile = links.find((link) => link.label === anchor.textContent.trim());
-                if (profile) anchor.href = profile.url;
-            }
-            return true;
+            return applyProfileLinks(document, links);
         };
         if (apply()) return;
         const observer = new MutationObserver(() => {
@@ -101,16 +111,22 @@
         heading.textContent = [displayName, data.prettyNameDivider, data.adjectives + " " + data.animal].join(" ");
         if (data.acknowledgment !== defaults.acknowledgment || data.acknowledgmentDate !== defaults.acknowledgmentDate) {
             const acknowledgment = document.createElement("p");
-            const date = document.createElement("time");
-            date.dateTime = data.acknowledgmentDate;
-            date.textContent = new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" })
-                .format(new Date(data.acknowledgmentDate));
-            acknowledgment.append(data.acknowledgment, " ", date);
+            const dateValue = new Date(data.acknowledgmentDate);
+            acknowledgment.append(data.acknowledgment);
+            if (!Number.isNaN(dateValue.getTime())) {
+                const date = document.createElement("time");
+                date.dateTime = data.acknowledgmentDate;
+                date.textContent = new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" })
+                    .format(dateValue);
+                acknowledgment.append(" ", date);
+            } else if (data.acknowledgmentDate) {
+                acknowledgment.append(" " + data.acknowledgmentDate);
+            }
             heading.after(acknowledgment);
         }
         const photo = main.querySelector("figure img");
-        if (typeof data.img !== "string") {
-            photo.src = URL.createObjectURL(data.img);
+        if (data.img !== defaults.img) {
+            photo.src = typeof data.img === "string" ? data.img : URL.createObjectURL(data.img);
             photo.removeAttribute("width");
             photo.removeAttribute("height");
         }
@@ -133,8 +149,102 @@
         if (data.quote !== defaults.quote || data.quoteAuthor !== defaults.quoteAuthor) quote.removeAttribute("cite");
         quote.firstElementChild.textContent = data.quote;
         quote.lastElementChild.textContent = "- " + data.quoteAuthor;
-        updateFooter(data.footerLinks);
     }
+
+    async function loadMarkup(path) {
+        const response = await fetch(path);
+        if (!response.ok) throw new Error("Page markup unavailable.");
+        return new DOMParser().parseFromString(await response.text(), "text/html");
+    }
+
+    async function buildIntroduction(data) {
+        const source = await loadMarkup("introduction.html");
+        source.title = document.title;
+        const main = source.querySelector("main");
+        main.querySelector("h2").textContent = "Introduction Form";
+        if (JSON.stringify(data) !== JSON.stringify(defaults)) renderEdits(main, data);
+        return source;
+    }
+
+    async function exportHtml(data) {
+        const [source, header, footer] = await Promise.all([
+            buildIntroduction(data), loadMarkup("components/header.html"), loadMarkup("components/footer.html")
+        ]);
+        source.querySelector('[data-include="components/header.html"]').replaceWith(header.querySelector("header"));
+        source.querySelector('[data-include="components/footer.html"]').replaceWith(footer.querySelector("footer"));
+        applyProfileLinks(source, data.footerLinks);
+        source.querySelectorAll("script").forEach((script) => script.remove());
+        const base = source.createElement("base");
+        base.href = new URL(".", window.location.href).href;
+        source.head.prepend(base);
+        return "<!DOCTYPE html>\n" + source.documentElement.outerHTML;
+    }
+
+    function exportXml(data) {
+        const entryNames = { courses: "course", footerLinks: "link" };
+        function element(name, value, depth) {
+            const indent = "  ".repeat(depth);
+            const start = indent + "<" + name + ">";
+            const end = "</" + name + ">";
+            if (Array.isArray(value)) {
+                return [start, ...value.map((item) => element(entryNames[name], item, depth + 1)), indent + end].join("\n");
+            }
+            if (typeof value === "object") {
+                const children = Object.entries(value).map(([key, item]) => element(key, item, depth + 1));
+                return [start, ...children, indent + end].join("\n");
+            }
+            const validText = Array.from(value).filter((character) => {
+                const code = character.codePointAt(0);
+                return code === 9 || code === 10 || code === 13 ||
+                    (code >= 32 && code <= 0xD7FF) || (code >= 0xE000 && code <= 0xFFFD) || code >= 0x10000;
+            }).join("");
+            const escaped = validText
+                .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+            return start + escaped + end;
+        }
+        return '<?xml version="1.0" encoding="UTF-8"?>\n' + element("introduction", data, 0);
+    }
+
+    function readPhoto(file) {
+        return new Promise((resolve, reject) => {
+            if (!file.type.startsWith("image/")) {
+                reject(new Error("Choose an image to include in the export."));
+                return;
+            }
+            const reader = new FileReader();
+            reader.addEventListener("load", () => resolve(reader.result));
+            reader.addEventListener("error", () => reject(new Error("The selected image could not be read.")));
+            reader.readAsDataURL(file);
+        });
+    }
+
+    function clearExport() {
+        exportRequest += 1;
+        exportOutput.hidden = true;
+        exportCode.value = "";
+    }
+
+    form.addEventListener("click", async (event) => {
+        const button = event.target.closest("[data-export]");
+        if (!button) return;
+        const request = ++exportRequest;
+        const format = button.dataset.export;
+        const data = readData();
+        exportOutput.hidden = true;
+        try {
+            if (typeof data.img !== "string") data.img = await readPhoto(data.img);
+            const code = format === "html" ? await exportHtml(data) :
+                (format === "json" ? JSON.stringify(data, null, 2) : exportXml(data));
+            if (request !== exportRequest) return;
+            exportLabel.textContent = "Generated " + format.toUpperCase();
+            exportCode.value = code;
+            exportOutput.hidden = false;
+            exportCode.focus();
+            message.textContent = "";
+        } catch (error) {
+            if (request === exportRequest) message.textContent = error.message;
+        }
+    });
 
     addButton.addEventListener("click", () => addCourse(true));
     courseList.addEventListener("click", (event) => {
@@ -153,6 +263,7 @@
     });
 
     form.addEventListener("reset", () => {
+        clearExport();
         courseList.replaceChildren(...initialCourses.map((row) => row.cloneNode(true)));
         form.querySelectorAll("input, textarea").forEach((field) => field.setCustomValidity(""));
         message.textContent = "Default values restored.";
@@ -160,6 +271,7 @@
     });
 
     document.querySelector("#clear-form").addEventListener("click", () => {
+        clearExport();
         courseList.replaceChildren();
         addCourse(false);
         form.querySelectorAll("input, textarea").forEach((field) => {
@@ -209,13 +321,11 @@
                     URL.revokeObjectURL(url);
                 }
             }
-            const response = await fetch("introduction.html");
-            if (!response.ok) throw new Error("Introduction page unavailable.");
-            const source = new DOMParser().parseFromString(await response.text(), "text/html");
+            const source = await buildIntroduction(data);
             const result = document.importNode(source.querySelector("main"), true);
             const heading = result.querySelector("h2");
-            heading.textContent = "Introduction Form";
-            if (JSON.stringify(data) !== JSON.stringify(defaults)) renderEdits(result, data);
+            updateFooter(data.footerLinks);
+            clearExport();
             currentMain.replaceWith(result);
             document.querySelector("#restart-introduction").hidden = false;
             heading.tabIndex = -1;

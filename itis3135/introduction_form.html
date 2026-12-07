@@ -126,6 +126,17 @@
                 <button type="reset">Reset</button>
                 <button type="button" id="clear-form">Clear</button>
             </p>
+            <p class="form-actions">
+                <button type="button" data-export="html">Generate HTML</button>
+                <button type="button" data-export="json">Generate JSON</button>
+                <button type="button" data-export="xml">Generate XML</button>
+            </p>
+            <section id="export-output" hidden>
+                <h3>Generated Code</h3>
+                <label><span id="export-label">Generated code</span>
+                    <textarea id="export-code" rows="14" spellcheck="false" readonly></textarea>
+                </label>
+            </section>
         </form>
         <template id="course-template">
                 <fieldset class="course-row">
@@ -141,7 +152,7 @@
     <div data-include="components/footer.html"></div>
     <p id="restart-introduction" hidden><a href="introduction_form.html">Reset and Start Again</a></p>
     <script src="scripts/include.min.js"></script>
-    <script src="scripts/introduction.js?v3" defer></script>
+    <script src="scripts/introduction.js?v4" defer></script>
     <script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" defer></script>
 </body>
 </html>
