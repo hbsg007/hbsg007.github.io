@@ -11,21 +11,20 @@
 }
 
 .picture-comparison {
-    display: grid;
-    gap: 18px;
-}
-
-.picture-comparison--distorted {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-.picture-comparison--pair {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    row-gap: 18px;
 }
 
 .picture-comparison figure {
+    flex: 0 0 23.5%;
     margin: 0;
     min-width: 0;
+}
+
+.picture-comparison--pair figure {
+    flex-basis: 49%;
 }
 
 .picture-comparison img {
@@ -56,7 +55,7 @@
 }
 
 @media (max-width: 650px) {
-    .picture-comparison--distorted {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    .picture-comparison--distorted figure {
+        flex-basis: 48%;
     }
 }
