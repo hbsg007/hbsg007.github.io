@@ -17,13 +17,13 @@
 }
 
 .picture-comparison figure {
-    flex: 1 0 140px;
+    flex: 1 1 140px;
     margin: 0;
     min-width: 0;
 }
 
-.picture-comparison--pair figure {
-    flex: 1 0 43%;
+.picture-comparison--pair {
+    flex-wrap: nowrap;
 }
 
 .picture-comparison img {
