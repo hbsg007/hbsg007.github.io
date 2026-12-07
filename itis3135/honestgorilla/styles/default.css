@@ -85,3 +85,9 @@ footer p { margin: 7px 0; }
 }
 
 .skip-link:focus { top: 8px; }
+
+@media (max-width: 640px) {
+    body { padding: 0 16px; }
+    main { padding-top: 24px; }
+    .feature { gap: 18px; }
+}
