@@ -144,11 +144,11 @@
         const neighbor = row.nextElementSibling || row.previousElementSibling;
         row.remove();
         numberCourses();
-        (neighbor?.querySelector("button") || addButton).focus();
+        (neighbor ? neighbor.querySelector("button") : addButton).focus();
     });
 
     form.addEventListener("input", (event) => {
-        event.target.setCustomValidity?.("");
+        event.target.setCustomValidity("");
         message.textContent = "";
     });
 
@@ -179,6 +179,13 @@
             field.setCustomValidity(error);
         }
         if (!form.reportValidity()) return;
+        const dateField = form.elements.namedItem("acknowledgmentDate");
+        const date = new Date(dateField.value + "T00:00:00Z");
+        if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== dateField.value) {
+            dateField.setCustomValidity("Enter a valid date in YYYY-MM-DD format.");
+            dateField.reportValidity();
+            return;
+        }
         if (!courseList.childElementCount) {
             message.textContent = "Add at least one course.";
             addButton.focus();

@@ -32,7 +32,7 @@
             <fieldset>
                 <legend>Acknowledgment and Photo</legend>
                 <label>Acknowledgment statement <textarea name="acknowledgment" rows="3" placeholder="Acknowledgment statement" required>I understand this page is public and I will only include information I am comfortable sharing.</textarea></label>
-                <label>Acknowledgment date <input type="date" name="acknowledgmentDate" value="2026-09-03" placeholder="yyyy-mm-dd" required></label>
+                <label>Acknowledgment date (YYYY-MM-DD) <input type="text" name="acknowledgmentDate" value="2026-09-03" placeholder="yyyy-mm-dd" pattern="[0-9]{4}-[0-9]{2}-[0-9]{2}" required></label>
                 <label>Upload a picture <input type="file" name="img" accept="image/*" aria-describedby="picture-help"></label>
                 <p id="picture-help">The original introduction photo is used by default. Uploaded files stay in this browser tab.</p>
                 <label>Picture description <input type="text" name="pictureAlt" value="Himmat Grewal sitting indoors with a small dog" placeholder="Describe the image for someone who cannot see it" required></label>
@@ -141,7 +141,7 @@
     <div data-include="components/footer.html"></div>
     <p id="restart-introduction" hidden><a href="introduction_form.html">Reset and Start Again</a></p>
     <script src="scripts/include.min.js"></script>
-    <script src="scripts/introduction.js" defer></script>
+    <script src="scripts/introduction.js?v2" defer></script>
     <script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" defer></script>
 </body>
 </html>
