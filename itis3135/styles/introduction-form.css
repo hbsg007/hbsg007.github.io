@@ -1,0 +1,59 @@
+#introduction-form fieldset {
+    margin: 16px 0;
+    padding: 12px 16px;
+    min-width: 0;
+    border: 1px solid #988b7b;
+}
+
+#introduction-form legend {
+    font-weight: bold;
+}
+
+#introduction-form label {
+    display: block;
+    margin: 8px 0 14px;
+}
+
+#introduction-form input,
+#introduction-form textarea {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 48rem;
+    padding: 7px 9px;
+    border: 1px solid #6e6255;
+    border-radius: 4px;
+    background: #fbf7ee;
+    color: #243447;
+    font: inherit;
+}
+
+#introduction-form button {
+    padding: 7px 13px;
+    border: 1px solid #833b16;
+    border-radius: 4px;
+    background: #fbf7ee;
+    color: #693011;
+    font: inherit;
+    cursor: pointer;
+}
+
+#introduction-form button[type="submit"] {
+    background: #833b16;
+    color: #fbf7ee;
+}
+
+#introduction-form :focus-visible {
+    outline: 3px solid #833b16;
+    outline-offset: 3px;
+}
+
+#introduction-form .form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+#form-message:empty {
+    margin: 0;
+}

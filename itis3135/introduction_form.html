@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Himmat Grewal's Honest Gorilla | ITIS3135 | Introduction Form</title>
+    <link rel="icon" type="image/svg+xml" href="images/hg-logo.svg">
+    <link rel="stylesheet" href="styles/default.css">
+    <link rel="stylesheet" href="styles/introduction-form.css">
+    <script src="scripts/validation.js" defer></script>
+    <script src="https://lint.page/kit/4d0fe3.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <!-- The skip-link class and main-content id support keyboard navigation. -->
+    <!-- Form classes arrange the fields and course-row fieldsets. The course div and input ids provide JavaScript hooks. -->
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div data-include="components/header.html"></div>
+    <main id="main-content">
+        <h2>Introduction Form</h2>
+        <h3>Please Submit the Form Below</h3>
+        <form id="introduction-form">
+            <fieldset>
+                <legend>Name and Mascot</legend>
+                <label>First name <input type="text" name="firstName" value="Himmat" placeholder="First name" required></label>
+                <label>Middle name or initial (optional) <input type="text" name="middleName" value="" placeholder="A."></label>
+                <label>Nickname (optional) <input type="text" name="nickname" value="" placeholder="Preferred name"></label>
+                <label>Last name <input type="text" name="lastName" value="Grewal" placeholder="Last name" required></label>
+                <label>Mascot adjective <input type="text" name="adjectives" value="Honest" placeholder="Mascot adjective" required></label>
+                <label>Mascot animal <input type="text" name="animal" value="Gorilla" placeholder="Mascot animal" required></label>
+                <label>Name divider <input type="text" name="prettyNameDivider" value="~" placeholder="Name divider" required></label>
+            </fieldset>
+            <fieldset>
+                <legend>Acknowledgment and Photo</legend>
+                <label>Acknowledgment statement <textarea name="acknowledgment" rows="3" placeholder="Acknowledgment statement" required>I understand this page is public and I will only include information I am comfortable sharing.</textarea></label>
+                <label>Acknowledgment date <input type="date" name="acknowledgmentDate" value="2026-09-03" placeholder="yyyy-mm-dd" required></label>
+                <label>Upload a picture <input type="file" name="img" accept="image/*" aria-describedby="picture-help"></label>
+                <p id="picture-help">The original introduction photo is used by default. Uploaded files stay in this browser tab.</p>
+                <label>Picture description <input type="text" name="pictureAlt" value="Himmat Grewal sitting indoors with a small dog" placeholder="Describe the image for someone who cannot see it" required></label>
+                <label>Picture caption <input type="text" name="caption" value="Sitting with a dog." placeholder="Picture caption" required></label>
+            </fieldset>
+            <fieldset>
+                <legend>Personal Information</legend>
+                <label>Personal statement <textarea name="statement" rows="3" placeholder="Personal statement" required>I’m a Computer Science student at UNC Charlotte with a concentration in Cybersecurity. I’m interested in technology and cybersecurity, and I want to build my skills and get real experience in the field. I’m looking forward to learning more this semester and getting to know everyone in the class.</textarea></label>
+                <label>Personal Background <textarea name="personalBackground" rows="3" placeholder="Personal Background" required>I’m from North Carolina and I enjoy spending time with my friends and family. I also like staying active and learning about technology.</textarea></label>
+                <label>Professional Background <textarea name="professionalBackground" rows="3" placeholder="Professional Background" required>I’m interested in cybersecurity and looking for opportunities to gain experience in the field.</textarea></label>
+                <label>Academic Background <textarea name="academicBackground" rows="3" placeholder="Academic Background" required>I’m a Computer Science student at UNC Charlotte with a concentration in Cybersecurity. I’m a junior and plan to graduate in May 2027.</textarea></label>
+                <label>Background in This Subject <textarea name="backgroundInSubject" rows="3" placeholder="Background in This Subject" required>I want to improve my web development skills and learn how to build better interactive websites.</textarea></label>
+                <label>Primary Work Computer <textarea name="primaryWorkComputer" rows="3" placeholder="Primary Work Computer" required>MacBook running macOS.</textarea></label>
+                <label>Primary Work Location <textarea name="primaryWorkLocation" rows="3" placeholder="Primary Work Location" required>I usually do my work at home.</textarea></label>
+                <label>Alternate Computer &amp; Location <textarea name="alternateComputerLocation" rows="3" placeholder="Alternate Computer &amp; Location" required>I would use a computer at the UNC Charlotte library if I couldn’t use my own computer.</textarea></label>
+            </fieldset>
+            <fieldset>
+                <legend>Current Courses</legend>
+                <p>List at least one course. Add or remove courses as needed.</p>
+                <div id="courses">
+                <fieldset class="course-row">
+                    <legend>Course</legend>
+                        <label>Department <input type="text" name="department" value="ITSC" placeholder="ITIS" required></label>
+                        <label>Course number <input type="text" name="courseNumber" value="3688" placeholder="3135" required></label>
+                        <label>Course name <input type="text" name="courseTitle" value="Computing and AI: Ethics, Society" placeholder="Front-End Web Application Development" required></label>
+                        <label>Reason for taking it <textarea name="reasonForTaking" rows="3" placeholder="Why are you taking this course?" required>I’m taking this course to learn more about the ethical and social effects of computing and artificial intelligence.</textarea></label>
+                    <button type="button" data-remove-course>Remove course</button>
+                </fieldset>
+                <fieldset class="course-row">
+                    <legend>Course</legend>
+                        <label>Department <input type="text" name="department" value="ITIS" placeholder="ITIS" required></label>
+                        <label>Course number <input type="text" name="courseNumber" value="3135" placeholder="3135" required></label>
+                        <label>Course name <input type="text" name="courseTitle" value="Front-End Web Application Development" placeholder="Front-End Web Application Development" required></label>
+                        <label>Reason for taking it <textarea name="reasonForTaking" rows="3" placeholder="Why are you taking this course?" required>I’m taking this course to improve my web development skills and learn how to build better interactive websites.</textarea></label>
+                    <button type="button" data-remove-course>Remove course</button>
+                </fieldset>
+                <fieldset class="course-row">
+                    <legend>Course</legend>
+                        <label>Department <input type="text" name="department" value="ITSC" placeholder="ITIS" required></label>
+                        <label>Course number <input type="text" name="courseNumber" value="3146" placeholder="3135" required></label>
+                        <label>Course name <input type="text" name="courseTitle" value="Intro Operating Systems &amp; Networking" placeholder="Front-End Web Application Development" required></label>
+                        <label>Reason for taking it <textarea name="reasonForTaking" rows="3" placeholder="Why are you taking this course?" required>I’m taking this course to strengthen my understanding of operating systems and computer networks, which are important for cybersecurity.</textarea></label>
+                    <button type="button" data-remove-course>Remove course</button>
+                </fieldset>
+                <fieldset class="course-row">
+                    <legend>Course</legend>
+                        <label>Department <input type="text" name="department" value="ITIS" placeholder="ITIS" required></label>
+                        <label>Course number <input type="text" name="courseNumber" value="3200" placeholder="3135" required></label>
+                        <label>Course name <input type="text" name="courseTitle" value="Intro to Information Security &amp; Privacy" placeholder="Front-End Web Application Development" required></label>
+                        <label>Reason for taking it <textarea name="reasonForTaking" rows="3" placeholder="Why are you taking this course?" required>I’m taking this course because cybersecurity is my concentration and I want to build a stronger foundation in information security and privacy.</textarea></label>
+                    <button type="button" data-remove-course>Remove course</button>
+                </fieldset>
+                <fieldset class="course-row">
+                    <legend>Course</legend>
+                        <label>Department <input type="text" name="department" value="ITSC" placeholder="ITIS" required></label>
+                        <label>Course number <input type="text" name="courseNumber" value="2175" placeholder="3135" required></label>
+                        <label>Course name <input type="text" name="courseTitle" value="Logic and Algorithms" placeholder="Front-End Web Application Development" required></label>
+                        <label>Reason for taking it <textarea name="reasonForTaking" rows="3" placeholder="Why are you taking this course?" required>I’m taking this course to improve my problem-solving skills and better understand the logic behind algorithms.</textarea></label>
+                    <button type="button" data-remove-course>Remove course</button>
+                </fieldset>
+                <fieldset class="course-row">
+                    <legend>Course</legend>
+                        <label>Department <input type="text" name="department" value="ITSC" placeholder="ITIS" required></label>
+                        <label>Course number <input type="text" name="courseNumber" value="3155" placeholder="3135" required></label>
+                        <label>Course name <input type="text" name="courseTitle" value="Software Engineering" placeholder="Front-End Web Application Development" required></label>
+                        <label>Reason for taking it <textarea name="reasonForTaking" rows="3" placeholder="Why are you taking this course?" required>I’m taking this course to learn how software is designed, developed, tested, and maintained in a professional environment.</textarea></label>
+                    <button type="button" data-remove-course>Remove course</button>
+                </fieldset>
+                </div>
+                <button type="button" id="add-course">Add course</button>
+            </fieldset>
+            <fieldset>
+                <legend>Quote and Optional Details</legend>
+                <label>Quote <textarea name="quote" rows="3" placeholder="Quote" required>“Your time is limited, so don’t waste it living someone else’s life.”</textarea></label>
+                <label>Quote author <input type="text" name="quoteAuthor" value="Steve Jobs, Stanford commencement address, 2005" placeholder="Quote author" required></label>
+                <label>Funny thing (optional) <input type="text" name="funnyItem" value="" placeholder="A funny story or fact"></label>
+                <label>Something to share (optional) <input type="text" name="somethingToShare" value="I’m interested in cybersecurity and always looking for opportunities to keep learning." placeholder="A detail you would like to share"></label>
+            </fieldset>
+            <fieldset>
+                <legend>Profile Links</legend>
+                <label>CLT Web <input type="url" name="profile0" value="https://webpages.charlotte.edu/hgrewal1/" placeholder="https://" required></label>
+                <label>GitHub.io <input type="url" name="profile1" value="https://hbsg007.github.io/" placeholder="https://" required></label>
+                <label>GitHub <input type="url" name="profile2" value="https://github.com/hbsg007" placeholder="https://" required></label>
+                <label>freeCodeCamp <input type="url" name="profile3" value="https://www.freecodecamp.org/himmat_grewal" placeholder="https://" required></label>
+                <label>Codecademy <input type="url" name="profile4" value="https://www.codecademy.com/profiles/HimmatGrewal" placeholder="https://" required></label>
+                <label>LinkedIn <input type="url" name="profile5" value="https://www.linkedin.com/in/himmat-grewal-4552a9283" placeholder="https://" required></label>
+            </fieldset>
+            <p id="form-message" role="status"></p>
+            <p class="form-actions">
+                <button type="submit">Submit</button>
+                <button type="reset">Reset</button>
+                <button type="button" id="clear-form">Clear</button>
+            </p>
+        </form>
+        <template id="course-template">
+                <fieldset class="course-row">
+                    <legend>Course</legend>
+                        <label>Department <input type="text" name="department" value="" placeholder="ITIS" required></label>
+                        <label>Course number <input type="text" name="courseNumber" value="" placeholder="3135" required></label>
+                        <label>Course name <input type="text" name="courseTitle" value="" placeholder="Front-End Web Application Development" required></label>
+                        <label>Reason for taking it <textarea name="reasonForTaking" rows="3" placeholder="Why are you taking this course?" required></textarea></label>
+                    <button type="button" data-remove-course>Remove course</button>
+                </fieldset>
+        </template>
+    </main>
+    <div data-include="components/footer.html"></div>
+    <p id="restart-introduction" hidden><a href="introduction_form.html">Reset and Start Again</a></p>
+    <script src="scripts/include.min.js"></script>
+    <script src="scripts/introduction.js" defer></script>
+    <script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" defer></script>
+</body>
+</html>
