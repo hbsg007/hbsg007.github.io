@@ -28,9 +28,22 @@
                 <figcaption>Photo by <a href="https://www.pexels.com/photo/men-and-women-playing-volleyball-6203633/">Pavel Danilyuk on Pexels</a>.</figcaption>
             </figure>
         </section>
+        <section id="saved-receipts" class="jump-tool">
+            <h3>Compare Saved Receipts</h3>
+            <p>Save a receipt from <a href="how.html#jump-form">the jump calculator</a> to track your results on this browser.</p>
+            <p id="history-status" role="status"></p>
+            <table id="receipt-history" hidden>
+                <caption>Saved Jump Receipts, Newest First</caption>
+                <thead>
+                    <tr><th scope="col">Date</th><th scope="col">Reach</th><th scope="col">Best Touch</th><th scope="col">Vertical</th></tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
     </main>
     <div data-include="components/footer.html"></div>
     <script src="scripts/include.min.js"></script>
+    <script src="scripts/jump-tools.js" defer></script>
     <script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" defer></script>
 </body>
 </html>

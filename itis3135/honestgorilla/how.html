@@ -28,9 +28,35 @@
                 <figcaption>Photo by <a href="https://www.pexels.com/photo/athletes-volleyball-training-on-the-court-6203568/">Pavel Danilyuk on Pexels</a>.</figcaption>
             </figure>
         </section>
+        <section class="jump-tool">
+            <h3>Build a Jump Receipt</h3>
+            <p>Enter your standing reach and at least one jump touch in inches. The receipt uses your highest touch.</p>
+            <form id="jump-form">
+                <fieldset class="jump-fields">
+                    <legend>Measurements in Inches</legend>
+                    <label>Standing reach <input name="reach" type="number" min="1" step="0.1" required></label>
+                    <label>Touch 1 <input name="first" type="number" min="1" step="0.1" required></label>
+                    <label>Touch 2 (optional) <input name="second" type="number" min="1" step="0.1"></label>
+                    <label>Touch 3 (optional) <input name="third" type="number" min="1" step="0.1"></label>
+                </fieldset>
+                <button type="submit">Calculate receipt</button>
+            </form>
+            <p id="jump-status" role="status"></p>
+            <section id="jump-result" class="receipt" hidden>
+                <h4>Your Jump Receipt</h4>
+                <dl>
+                    <dt>Standing reach</dt><dd id="receipt-reach"></dd>
+                    <dt>Best touch</dt><dd id="receipt-touch"></dd>
+                    <dt>Approach vertical</dt><dd id="receipt-vertical"></dd>
+                </dl>
+                <button type="button" id="save-receipt">Save receipt</button>
+                <p><a href="why.html#saved-receipts">View your saved receipts</a></p>
+            </section>
+        </section>
     </main>
     <div data-include="components/footer.html"></div>
     <script src="scripts/include.min.js"></script>
+    <script src="scripts/jump-tools.js" defer></script>
     <script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" defer></script>
 </body>
 </html>

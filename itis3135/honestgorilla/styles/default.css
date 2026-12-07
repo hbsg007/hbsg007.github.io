@@ -86,6 +86,38 @@ footer p { margin: 7px 0; }
 
 .skip-link:focus { top: 8px; }
 
+.jump-tool { margin-top: 36px; }
+
+.jump-fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 10px 14px 14px;
+    margin: 0 0 14px;
+    border: 1px solid #59716a;
+}
+
+.jump-fields label { flex: 1 1 145px; min-width: 0; }
+.jump-tool input, .jump-tool select, .jump-tool button { font: inherit; padding: 6px 9px; }
+.jump-tool input { box-sizing: border-box; display: block; width: 100%; }
+.jump-tool button { background-color: #daf678; color: #14211f; border: 1px solid #14211f; }
+.jump-tool button:disabled { background-color: #dbe0ce; }
+.jump-tool input:focus-visible, .jump-tool select:focus-visible, .jump-tool button:focus-visible {
+    outline: 3px solid #daf678;
+    outline-offset: 3px;
+}
+
+#jump-result a { color: #304c21; }
+#jump-result button { margin-top: 8px; }
+#jump-result a:focus-visible, #jump-result button:focus-visible { outline-color: #304c21; }
+#receipt-history { width: 100%; max-width: 650px; border-collapse: collapse; }
+#receipt-history caption { text-align: left; font-weight: 700; }
+#receipt-history td, #receipt-history th {
+    text-align: left;
+    padding: 7px 5px;
+    border-bottom: 1px solid #59716a;
+}
+
 @media (max-width: 640px) {
     body { padding: 0 16px; }
     main { padding-top: 24px; }

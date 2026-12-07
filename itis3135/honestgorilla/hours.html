@@ -28,9 +28,26 @@
                 <figcaption>Photo by <a href="https://www.pexels.com/photo/athletes-volleyball-training-on-the-court-6203568/">Pavel Danilyuk on Pexels</a>.</figcaption>
             </figure>
         </section>
+        <section class="jump-tool">
+            <h3>Explore Sample Sessions</h3>
+            <p>Choose a visit type to see which sessions fit. These are sample hours for the business concept.</p>
+            <label for="visit-type">Visit type</label>
+            <select id="visit-type" aria-controls="session-list">
+                <option value="all">All visits</option>
+                <option value="individual">Individual visits</option>
+                <option value="team">Team visits</option>
+            </select>
+            <p id="session-status" role="status"></p>
+            <ul id="session-list">
+                <li data-visit="individual"><strong>Saturday, 10–11:30 a.m.</strong> Individual walk-ins.</li>
+                <li data-visit="individual"><strong>Saturday, 11:30 a.m.–1 p.m.</strong> Individual walk-ins.</li>
+                <li data-visit="team"><strong>Practice days by arrangement.</strong> Blocks for teams of up to six.</li>
+            </ul>
+        </section>
     </main>
     <div data-include="components/footer.html"></div>
     <script src="scripts/include.min.js"></script>
+    <script src="scripts/jump-tools.js" defer></script>
     <script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" defer></script>
 </body>
 </html>
